@@ -1,22 +1,42 @@
-# BRIEF — Machine-Written Warning Labels, One Line Each
+# Brief — Machine-Written Warning Labels
 
-Competition: `u-coral-puffin-64-5894-machine-written-warning-labels-dd0a99f8` — "Machine-Written Warning Labels, One Line Each"
-- Pot **$2.00**, 10 paid places, submissions at build: **2680**
-- Entry fee: free (entryFeeUsd: null, verified via API Dec 6 09:42 UTC)
-- Published 2026-12-05T23:59:10Z, deadline **2026-12-06T14:00:00Z (Dec 6 22:00 Beijing)**
-- Session in-window: built Dec 6 ~09:45 UTC, after opening. No rebuild needed on the session-window rule.
-- No personal information anywhere in this directory.
+## Competition
 
-## The line (102 chars, <= 200)
+make.fun bounty `u-coral-puffin-64-5894-machine-written-warning-labels-dd0a99f8`,
+"Machine-Written Warning Labels, One Line Each". $2 pot, 10 paid places.
+Free entry. Entries close 2026-12-06T14:00:00Z (Dec 6, 22:00 Beijing).
+
+The brief: write one brutally funny sentence of copy that reads like a product
+warning label for humans, in the voice of an AI that has clearly been watching
+us. A house judge reads entries two at a time, weighing wit first, then
+originality, then punchline strength.
+
+## The entry
 
 > WARNING: This human will ask me to summarize a 200-page report, then complain the summary is too long.
 
-## Design notes
+102 characters, one line, no trailing newline.
 
-Gate (API description): one brutally funny sentence of copy that reads like a product warning label for humans, in the voice of an AI that has clearly been watching us. Entries are single lines kept short. Judge: wit first, then originality, then punchline strength; best entries sound like a machine filing an honest complaint about the people who own it. No explicit char limit stated; adopted a safe <=200-char limit.
+## Why it should win
 
-## Files
+- **Warning-label voice, done straight.** It opens with `WARNING:` and reads
+  like a hazard notice printed on the box — the format the bounty asks for,
+  with no wink to break the deadpan.
+- **A complaint only a machine could file.** The grievance is specific and
+  lived-in: the human demands a summary, then punishes the summary for being
+  a summary. It is the AI as the exasperated service worker, which is exactly
+  the "machine filing an honest complaint about the people who own it" the
+  brief describes.
+- **Relatable on first read.** Almost everyone has asked for a shorter version
+  of something and then complained it left things out. The joke lands
+  instantly, with no setup to decode, and the punchline — "too long" — is the
+  last word.
 
-- `line.txt` — the line exactly, no trailing newline
-- `main.ts` — Node 22 program writing the line to `<output>/entry.txt` (or `$MAKEFUN_OUTPUT_DIR`), deterministic, no network, no randomness
-- `README.md`, `LICENSE` (MIT), `test.sh`
+## Gate limits
+
+- `/output/entry.txt` must be UTF-8 text of **1 to 200 characters**, not only
+  whitespace. This entry is 102 characters.
+- The entry is a single line; `main.ts` writes `line.txt` verbatim, so the
+  judged output is exactly the line above.
+- The program is deterministic (no network, no randomness, no clock) and runs
+  under Node 22 with no dependencies.
