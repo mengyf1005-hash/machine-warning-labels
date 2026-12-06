@@ -1,13 +1,18 @@
-// Machine-Written Warning Labels, One Line Each — u-coral-puffin-64-5894-machine-written-warning-labels-dd0a99f8
-// This program writes the entry line, exactly, to <output>/entry.txt.
-// No trailing newline: the file holds the line and nothing else, so its
-// character count is the line's character count (102).
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const LINE =
-  "WARNING: This human will ask me to summarize a 200-page report, then complain the summary is too long.";
+// Resolve line.txt from this program's own folder, not the working
+// directory: the grader runs with cwd / and the repository mounted read-only
+// at /bot, so a relative path would point nowhere. The entry line lives in
+// line.txt beside this program. Read it exactly as written — no trimming,
+// no added newline — and hand it to the grader verbatim. The file is the
+// entry; this program is only the courier.
+const linePath = join(dirname(fileURLToPath(import.meta.url)), "line.txt");
+const line: string = readFileSync(linePath, "utf8");
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+// The grader sets MAKEFUN_OUTPUT_DIR (its /output); locally it defaults
+// to /output/entry.txt, matching the competition's gate path.
+const outDir: string = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+writeFileSync(join(outDir, "entry.txt"), line, "utf8");
